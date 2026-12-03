@@ -2,84 +2,97 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Student home - Office Hours Booking</title>
   <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
-  <h1>Office Hours Booking</h1>
-  <h2>Student home</h2>
-  <p>Signed in as {{ user.name }}.</p>
-  <form method="post" action="/logout">
-    <button type="submit">Log out</button>
-  </form>
+  <header class="site-header">
+    <h1 class="site-brand">Office Hours Booking</h1>
+    <form method="post" action="/logout">
+      <button type="submit">Log out</button>
+    </form>
+  </header>
+  <div class="container">
+    <h2>Student home</h2>
+    <p class="muted">Signed in as {{ user.name }}.</p>
 
-  {% if error %}<p class="error">{{ error }}</p>{% endif %}
+    {% if error %}<p class="error">{{ error }}</p>{% endif %}
 
-  <h3>Open slots</h3>
-  {% if open_slots %}
-    {% for group in open_slots %}
-    <h4>{{ group.instructor }}</h4>
-    <ul>
-      {% for slot in group.slots %}
-      <li>
-        {{ slot.date }}, {{ slot.start }}-{{ slot.end }} in {{ slot.location }}
-        <form method="post" action="/student/bookings">
-          <input type="hidden" name="slot_id" value="{{ slot.id }}">
-          <label for="topic-{{ slot.id }}">Topic (optional)</label>
-          <input type="text" id="topic-{{ slot.id }}" name="topic" maxlength="200">
-          <button type="submit">Book</button>
-        </form>
-      </li>
+    <h3>Open slots</h3>
+    {% if open_slots %}
+      {% for group in open_slots %}
+      <h4>{{ group.instructor }}</h4>
+      <ul class="card-list">
+        {% for slot in group.slots %}
+        <li class="card slot">
+          <div class="row">
+            <span>{{ slot.date }}, {{ slot.start }}-{{ slot.end }} in {{ slot.location }}</span>
+          </div>
+          <form method="post" action="/student/bookings">
+            <input type="hidden" name="slot_id" value="{{ slot.id }}">
+            <label for="topic-{{ slot.id }}">Topic (optional)</label>
+            <input type="text" id="topic-{{ slot.id }}" name="topic" maxlength="200">
+            <button type="submit">Book</button>
+          </form>
+        </li>
+        {% endfor %}
+      </ul>
       {% endfor %}
-    </ul>
-    {% endfor %}
-  {% else %}
-  <p>No open slots.</p>
-  {% endif %}
-
-  <h3>My bookings</h3>
-  <section id="upcoming">
-    <h4>Upcoming</h4>
-    {% if upcoming %}
-    <ul>
-      {% for booking in upcoming %}
-      <li>
-        {{ booking.date }}, {{ booking.start }}-{{ booking.end }} with {{ booking.instructor }}
-        in {{ booking.location }} ({{ booking.status_label }})
-        {% if booking.topic %}<br>Topic: {{ booking.topic }}{% endif %}
-        {% if booking.can_cancel %}
-        <form method="post" action="/student/bookings/{{ booking.id }}/cancel">
-          <button type="submit">Cancel</button>
-        </form>
-        {% endif %}
-      </li>
-      {% endfor %}
-    </ul>
     {% else %}
-    <p>No upcoming bookings.</p>
+    <p class="empty">No open slots.</p>
     {% endif %}
-  </section>
 
-  <section id="past">
-    <h4>Past</h4>
-    {% if past %}
-    <ul>
-      {% for booking in past %}
-      <li>
-        {{ booking.date }}, {{ booking.start }}-{{ booking.end }} with {{ booking.instructor }}
-        in {{ booking.location }} ({{ booking.status_label }})
-        {% if booking.topic %}<br>Topic: {{ booking.topic }}{% endif %}
-        {% if booking.can_cancel %}
-        <form method="post" action="/student/bookings/{{ booking.id }}/cancel">
-          <button type="submit">Cancel</button>
-        </form>
-        {% endif %}
-      </li>
-      {% endfor %}
-    </ul>
-    {% else %}
-    <p>No past bookings.</p>
-    {% endif %}
-  </section>
+    <h3>My bookings</h3>
+    <section id="upcoming">
+      <h4>Upcoming</h4>
+      {% if upcoming %}
+      <ul class="card-list">
+        {% for booking in upcoming %}
+        {% set status_class = "badge-booked" if booking.status_label == "Booked" else ("badge-cancelled" if "Cancelled" in booking.status_label else "badge-open") %}
+        <li class="card">
+          <div class="row">
+            <span>{{ booking.date }}, {{ booking.start }}-{{ booking.end }} with {{ booking.instructor }} in {{ booking.location }}</span>
+            <span class="badge {{ status_class }}">{{ booking.status_label }}</span>
+          </div>
+          {% if booking.topic %}<p class="muted">Topic: {{ booking.topic }}</p>{% endif %}
+          {% if booking.can_cancel %}
+          <form method="post" action="/student/bookings/{{ booking.id }}/cancel">
+            <button type="submit" class="btn-danger">Cancel</button>
+          </form>
+          {% endif %}
+        </li>
+        {% endfor %}
+      </ul>
+      {% else %}
+      <p class="empty">No upcoming bookings.</p>
+      {% endif %}
+    </section>
+
+    <section id="past">
+      <h4>Past</h4>
+      {% if past %}
+      <ul class="card-list">
+        {% for booking in past %}
+        {% set status_class = "badge-booked" if booking.status_label == "Booked" else ("badge-cancelled" if "Cancelled" in booking.status_label else "badge-open") %}
+        <li class="card">
+          <div class="row">
+            <span>{{ booking.date }}, {{ booking.start }}-{{ booking.end }} with {{ booking.instructor }} in {{ booking.location }}</span>
+            <span class="badge {{ status_class }}">{{ booking.status_label }}</span>
+          </div>
+          {% if booking.topic %}<p class="muted">Topic: {{ booking.topic }}</p>{% endif %}
+          {% if booking.can_cancel %}
+          <form method="post" action="/student/bookings/{{ booking.id }}/cancel">
+            <button type="submit" class="btn-danger">Cancel</button>
+          </form>
+          {% endif %}
+        </li>
+        {% endfor %}
+      </ul>
+      {% else %}
+      <p class="empty">No past bookings.</p>
+      {% endif %}
+    </section>
+  </div>
 </body>
 </html>

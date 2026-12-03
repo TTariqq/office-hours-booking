@@ -1,17 +1,422 @@
-body {
-  font-family: system-ui, sans-serif;
-  margin: 2rem;
+/* Office Hours Booking — plain CSS, no external assets. */
+
+:root {
+  --primary: #2563eb;
+  --primary-dark: #1d4ed8;
+  --text: #1f2937;
+  --muted: #6b7280;
+  --muted-strong: #4b5563;
+  --bg: #f3f4f6;
+  --card: #ffffff;
+  --border: #e5e7eb;
+  --success: #16a34a;
+  --danger: #dc2626;
+  --warning: #d97706;
+  --radius: 8px;
+  --shadow: 0 1px 2px rgba(16, 24, 40, 0.06), 0 1px 3px rgba(16, 24, 40, 0.08);
 }
 
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Nothing may push the page sideways, down to 375px. */
+img,
+table,
+input,
+select,
+textarea,
+button {
+  max-width: 100%;
+}
+
+.container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+/* Header bar */
+
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: var(--primary);
+  color: #ffffff;
+  padding: 12px 16px;
+  box-shadow: 0 1px 3px rgba(16, 24, 40, 0.16);
+}
+
+.site-brand {
+  margin: 0;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: #ffffff;
+}
+
+.site-header form {
+  margin: 0;
+}
+
+.site-header button,
+.site-header input[type="submit"] {
+  background: #ffffff;
+  border: 1px solid #ffffff;
+  color: var(--primary);
+  font-weight: 600;
+  padding: 6px 14px;
+}
+
+.site-header button:hover,
+.site-header input[type="submit"]:hover {
+  background: #eff6ff;
+  color: var(--primary-dark);
+}
+
+/* Type */
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0 0 12px;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+h2 {
+  font-size: 1.5rem;
+}
+
+h3 {
+  margin-top: 28px;
+  font-size: 1.125rem;
+}
+
+h4 {
+  margin-top: 20px;
+  font-size: 1rem;
+}
+
+p {
+  margin: 0 0 12px;
+}
+
+/* Muted copy sits on the page background, so it uses the darker shade to stay
+   readable at 4.5:1; --muted itself is used on white cards. */
+.muted,
+.empty {
+  color: var(--muted-strong);
+}
+
+/* Cards */
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  box-shadow: var(--shadow);
+  margin-bottom: 12px;
+}
+
+.card p:last-child,
+.card form:last-child {
+  margin-bottom: 0;
+}
+
+.card > form:not(:first-child) {
+  margin-top: 12px;
+}
+
+.auth-card {
+  max-width: 420px;
+  margin: 0 auto 12px;
+}
+
+.card-list,
+.slot-list,
+.plain-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.card-list > li.card {
+  margin-bottom: 12px;
+}
+
+.card-list > li.card:last-child {
+  margin-bottom: 0;
+}
+
+.slot-list {
+  margin-top: 12px;
+  border-top: 1px solid var(--border);
+}
+
+.slot-list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.9375rem;
+}
+
+.slot-list li:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.slot > form {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+
+.slot > form > label {
+  font-size: 0.9375rem;
+  color: var(--muted);
+}
+
+/* Buttons */
+
+button,
+input[type="submit"] {
+  display: inline-block;
+  background: var(--primary);
+  color: #ffffff;
+  border: 0;
+  border-radius: 6px;
+  padding: 8px 16px;
+  font: inherit;
+  font-weight: 600;
+  line-height: 1.4;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+button:hover,
+input[type="submit"]:hover {
+  background: var(--primary-dark);
+}
+
+button:focus-visible,
+input[type="submit"]:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.site-header button:focus-visible,
+.site-header input[type="submit"]:focus-visible {
+  outline-color: #ffffff;
+}
+
+.btn-danger {
+  background: var(--danger);
+}
+
+.btn-danger:hover {
+  background: #b91c1c;
+}
+
+/* Forms */
+
 form {
-  margin-top: 1rem;
+  margin: 0;
 }
 
 label {
   display: block;
-  margin-top: 0.5rem;
+  margin-bottom: 6px;
+  font-weight: 500;
+  font-size: 0.9375rem;
 }
 
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="date"],
+input[type="time"],
+input[type="number"],
+input[type="search"],
+select,
+textarea {
+  display: block;
+  width: 100%;
+  margin-bottom: 12px;
+  padding: 8px;
+  font: inherit;
+  color: var(--text);
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--muted);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--primary);
+}
+
+form > button[type="submit"],
+form > input[type="submit"] {
+  margin-top: 4px;
+}
+
+/* Tables */
+
+.table-wrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin-bottom: 12px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--card);
+  font-size: 0.9375rem;
+}
+
+th,
+td {
+  padding: 10px 12px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+
+thead th {
+  background: #f9fafb;
+  font-weight: 600;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+/* Messages */
+
 .error {
-  color: #b00020;
+  color: #b91c1c;
+  background: #fee2e2;
+  border-left: 4px solid var(--danger);
+  padding: 10px;
+  border-radius: 6px;
+  margin: 0 0 16px;
+  font-weight: 500;
+}
+
+/* Badges */
+
+.badge {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.6;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+.badge-slot {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.slot-who {
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+.badge-booked {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.badge-cancelled {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.badge-open {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+/* Narrow screens: tighter spacing, full-width buttons, wrapped header. */
+
+@media (max-width: 600px) {
+  .container {
+    padding: 12px;
+  }
+
+  .site-header {
+    flex-wrap: wrap;
+    padding: 10px 12px;
+  }
+
+  .card {
+    padding: 12px;
+  }
+
+  h2 {
+    font-size: 1.375rem;
+  }
+
+  h3 {
+    margin-top: 24px;
+  }
+
+  button,
+  input[type="submit"] {
+    width: 100%;
+  }
+
+  .site-header form,
+  .site-header button,
+  .site-header input[type="submit"] {
+    width: 100%;
+  }
 }

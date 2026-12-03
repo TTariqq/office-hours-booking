@@ -2,60 +2,72 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Instructor home - Office Hours Booking</title>
   <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
-  <h1>Office Hours Booking</h1>
-  <h2>Instructor home</h2>
-  <p>Signed in as {{ user.name }}.</p>
-  <form method="post" action="/logout">
-    <button type="submit">Log out</button>
-  </form>
+  <header class="site-header">
+    <h1 class="site-brand">Office Hours Booking</h1>
+    <form method="post" action="/logout">
+      <button type="submit">Log out</button>
+    </form>
+  </header>
+  <div class="container">
+    <h2>Instructor home</h2>
+    <p class="muted">Signed in as {{ user.name }}.</p>
 
-  <h3>Publish a block</h3>
-  {% if error %}<p class="error">{{ error }}</p>{% endif %}
-  <form method="post" action="/instructor/blocks">
-    <label for="date">Date (Riyadh)</label>
-    <input type="date" id="date" name="date" required>
-    <label for="start_time">Start time (Riyadh)</label>
-    <input type="time" id="start_time" name="start_time" required>
-    <label for="end_time">End time (Riyadh)</label>
-    <input type="time" id="end_time" name="end_time" required>
-    <label for="slot_length">Slot length</label>
-    <select id="slot_length" name="slot_length">
-      <option value="10">10 minutes</option>
-      <option value="15">15 minutes</option>
-      <option value="20">20 minutes</option>
-      <option value="30">30 minutes</option>
-    </select>
-    <label for="location">Location</label>
-    <input type="text" id="location" name="location" maxlength="120" required>
-    <button type="submit">Publish block</button>
-  </form>
-
-  <h3>Your blocks</h3>
-  {% if blocks %}
-  <ul>
-    {% for block in blocks %}
-    <li>
-      {{ block.date }}, {{ block.start }}-{{ block.end }} in {{ block.location }}
-      {% if block.status == "cancelled" %}(cancelled){% endif %}
-      <ul>
-        {% for slot in block.slots %}
-        <li>{{ slot.start }}-{{ slot.end }}: {{ slot.state }}{% if slot.state == "booked" %} - {{ slot.student }}{% if slot.topic %} ({{ slot.topic }}){% endif %}{% endif %}</li>
-        {% endfor %}
-      </ul>
-      {% if block.can_cancel %}
-      <form method="post" action="/instructor/blocks/{{ block.id }}/cancel">
-        <button type="submit">Cancel block</button>
+    <h3>Publish a block</h3>
+    {% if error %}<p class="error">{{ error }}</p>{% endif %}
+    <div class="card">
+      <form method="post" action="/instructor/blocks">
+        <label for="date">Date (Riyadh)</label>
+        <input type="date" id="date" name="date" required>
+        <label for="start_time">Start time (Riyadh)</label>
+        <input type="time" id="start_time" name="start_time" required>
+        <label for="end_time">End time (Riyadh)</label>
+        <input type="time" id="end_time" name="end_time" required>
+        <label for="slot_length">Slot length</label>
+        <select id="slot_length" name="slot_length">
+          <option value="10">10 minutes</option>
+          <option value="15">15 minutes</option>
+          <option value="20">20 minutes</option>
+          <option value="30">30 minutes</option>
+        </select>
+        <label for="location">Location</label>
+        <input type="text" id="location" name="location" maxlength="120" required>
+        <button type="submit">Publish block</button>
       </form>
-      {% endif %}
-    </li>
-    {% endfor %}
-  </ul>
-  {% else %}
-  <p>No upcoming blocks.</p>
-  {% endif %}
+    </div>
+
+    <h3>Your blocks</h3>
+    {% if blocks %}
+    <ul class="card-list">
+      {% for block in blocks %}
+      <li class="card">
+        <div class="row">
+          <span>{{ block.date }}, {{ block.start }}-{{ block.end }} in {{ block.location }}</span>
+          {% if block.status == "cancelled" %}<span class="badge badge-cancelled">cancelled</span>{% endif %}
+        </div>
+        <ul class="slot-list">
+          {% for slot in block.slots %}
+          <li>
+            <span class="badge badge-{{ slot.state }} badge-slot">{{ slot.start }}-{{ slot.end }}: {{ slot.state }}</span>
+            {% if slot.state == "booked" %}<span class="slot-who">{{ slot.student }}{% if slot.topic %} ({{ slot.topic }}){% endif %}</span>{% endif %}
+          </li>
+          {% endfor %}
+        </ul>
+        {% if block.can_cancel %}
+        <form method="post" action="/instructor/blocks/{{ block.id }}/cancel">
+          <button type="submit" class="btn-danger">Cancel block</button>
+        </form>
+        {% endif %}
+      </li>
+      {% endfor %}
+    </ul>
+    {% else %}
+    <p class="empty">No upcoming blocks.</p>
+    {% endif %}
+  </div>
 </body>
 </html>
